@@ -16,6 +16,13 @@ def main() -> None:
                   "frico crust crackles"):
         assert token in LINE, token
     assert LINE[0].isupper() and LINE.endswith(".") and LINE.count(".") == 1
+    # Entry-specific structure: both cheeses, timed cook, ordered steps.
+    assert len(LINE) == 188 and len(LINE.split()) == 33
+    assert LINE.count(",") == 4 and "40g grated cheddar" in LINE
+    assert LINE.startswith("Mayo thick sourdough")
+    assert LINE.endswith("rest 1min.") and "low 4min a side" in LINE
+    assert LINE.index("40g grated cheddar") < LINE.index("40g Gruyere")
+    assert LINE.index("frico crust crackles") < LINE.index("rest 1min")
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
