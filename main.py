@@ -12,7 +12,7 @@ def main() -> None:
     assert "\r" not in LINE
     for token in ("thick sourdough",
                   "40g Gruyere",
-                  "10g parmesan",
+                  "5g finely grated parmesan",
                   "frico crust crackles"):
         assert token in LINE, token
     assert LINE[0].isupper() and LINE.endswith(".") and LINE.count(".") == 1
