@@ -23,6 +23,7 @@ def main() -> None:
     assert LINE.endswith("rest 1min.") and "low 4min a side" in LINE
     assert LINE.index("40g grated cheddar") < LINE.index("40g Gruyere")
     assert LINE.index("frico crust crackles") < LINE.index("rest 1min")
+    assert LINE.count("+") == 1 and sum(ch.isdigit() for ch in LINE) == 7
     out = Path("/output/entry.txt")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(LINE, encoding="utf-8")
